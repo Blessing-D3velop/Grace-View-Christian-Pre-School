@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#082957">
+<title>Dashboard | Graceview Christian Pre-School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<main class="login" id="login" hidden>
+  <form class="login-card" id="loginForm">
+    <img src="/logo.png" alt="" class="login-logo" width="84" height="84">
+    <h1>Graceview <em>Dashboard</em></h1>
+    <p>Log in to update your website: photos, videos, fees, events and more.</p>
+    <label for="lEmail">Email</label>
+    <input id="lEmail" type="email" autocomplete="username" required>
+    <label for="lPass">Password</label>
+    <input id="lPass" type="password" autocomplete="current-password" required>
+    <p class="err" id="lErr" role="alert"></p>
+    <button class="btn btn-yellow" type="submit" id="lBtn">Log in</button>
+    <a class="back" href="/">&larr; Back to the website</a>
+  </form>
+</main>
+
+<!-- APP -->
+<div class="app" id="app" hidden>
+  <header class="topbar">
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <b>Graceview Dashboard</b>
+    <a class="vis" href="/" target="_blank" rel="noopener">View site</a>
+  </header>
+  <aside class="side" id="side">
+    <div class="brand">
+      <img src="/logo.png" alt="" width="46" height="46">
+      <span>Graceview<small>Dashboard</small></span>
+    </div>
+    <nav id="nav" aria-label="Dashboard sections"></nav>
+    <div class="side-foot">
+      <a href="/" target="_blank" rel="noopener">View website &nearr;</a>
+      <button type="button" id="logout">Log out</button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main class="main" id="view" tabindex="-1"></main>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <h3 id="mTitle">Are you sure?</h3>
+    <p id="mText"></p>
+    <div class="modal-btns"><button type="button" class="btn btn-light" id="mNo">Cancel</button><button type="button" class="btn btn-danger" id="mYes">Delete</button></div>
+  </div>
+</div>
+
+<script src="/admin/admin.js"></script>
+</body>
+</html>

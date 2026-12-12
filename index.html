@@ -166,20 +166,20 @@
 <main>
 <section class="hero" id="home">
   <!-- HERO IMAGE: swap image1.jpeg for any gallery photo; adjust object-position in style.css (.hero-img) -->
-  <img class="hero-img" id="heroImg" src="images/image1.jpeg" alt="Children enjoying their day at Graceview Christian Pre-School" fetchpriority="high">
+  <img class="hero-img" id="heroImg" data-img="hero_image" src="images/image1.jpeg" alt="Children enjoying their day at Graceview Christian Pre-School" fetchpriority="high">
   <div class="hero-shade"></div>
   <span class="deco ring" aria-hidden="true" data-speed="-0.08"></span>
   <span class="deco dot" aria-hidden="true" data-speed="0.12"></span>
   <span class="deco star st1" aria-hidden="true">★</span>
   <span class="deco star st2" aria-hidden="true">★</span>
   <div class="container hero-content">
-    <p class="kicker h-in">Graceview Christian Pre-School &middot; Brakpan, Johannesburg</p>
-    <h1 class="h-in">Little Beginnings.<br><em>Bright Futures.</em></h1>
-    <p class="lead h-in">A caring place where young minds are nurtured, curiosity is encouraged, and every child is given room to grow.</p>
-    <p class="motto h-in">Educating, Nurturing Young Minds.</p>
+    <p class="kicker h-in" data-s="hero_kicker">Graceview Christian Pre-School &middot; Brakpan, Johannesburg</p>
+    <h1 class="h-in"><span data-s="hero_title_1">Little Beginnings.</span><br><em data-s="hero_title_2">Bright Futures.</em></h1>
+    <p class="lead h-in" data-s="hero_lead">A caring place where young minds are nurtured, curiosity is encouraged, and every child is given room to grow.</p>
+    <p class="motto h-in" data-s="hero_motto">Educating, Nurturing Young Minds.</p>
     <div class="btns h-in">
       <a class="btn btn-yellow" href="#about">Discover Graceview</a>
-      <a class="btn btn-ghost" href="https://wa.me/27746480568" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+      <a class="btn btn-ghost" data-wa="phone_1" href="https://wa.me/27746480568" target="_blank" rel="noopener">Enquire on WhatsApp</a>
     </div>
   </div>
   <a href="#about" class="scroll" aria-label="Scroll to About"><span></span></a>
@@ -197,24 +197,24 @@
     <div class="frames rv">
       <span class="frame f1" aria-hidden="true"></span>
       <span class="frame f2" aria-hidden="true"></span>
-      <img class="about-img" src="images/about.jpeg" alt="Joyce, owner of Graceview Christian Pre-School" loading="lazy">
-      <div class="owner"><b>Joyce</b><span>Owner</span></div>
+      <img class="about-img" data-img="about_image" src="images/about.jpeg" alt="Joyce, owner of Graceview Christian Pre-School" loading="lazy">
+      <div class="owner"><b data-s="about_owner">Joyce</b><span data-s="about_owner_role">Owner</span></div>
     </div>
     <div class="about-text rv">
       <p class="kicker dark">About Us</p>
-      <h2>A Place to Belong, <em>Learn and Grow.</em></h2>
-      <p>At Graceview Christian Pre-School, we believe every child deserves an environment where they feel welcomed, cared for and encouraged to learn. Inspired by our commitment to educating and nurturing young minds, we aim to make every learning experience meaningful, positive and memorable.</p>
-      <p>Graceview is a Christian pre-school and daycare at 111 Gardiner Street, Brakpan, Johannesburg, with classes for babies, Grade RR and Grade R, plus after care and Saturday care.</p>
-      <blockquote>Every little mind deserves the opportunity to shine.</blockquote>
-      <p class="sign">Joyce &mdash; Owner</p>
+      <h2><span data-s="about_title_1">A Place to Belong,</span> <em data-s="about_title_2">Learn and Grow.</em></h2>
+      <p data-s="about_p1">At Graceview Christian Pre-School, we believe every child deserves an environment where they feel welcomed, cared for and encouraged to learn. Inspired by our commitment to educating and nurturing young minds, we aim to make every learning experience meaningful, positive and memorable.</p>
+      <p data-s="about_p2">Graceview is a Christian pre-school and daycare at 111 Gardiner Street, Brakpan, Johannesburg, with classes for babies, Grade RR and Grade R, plus after care and Saturday care.</p>
+      <blockquote data-s="about_quote">Every little mind deserves the opportunity to shine.</blockquote>
+      <p class="sign"><bdi data-s="about_owner">Joyce</bdi> &mdash; <bdi data-s="about_owner_role">Owner</bdi></p>
     </div>
   </div>
 </section>
 
 <section class="section approach" id="approach">
   <div class="container">
-    <div class="sec-head rv"><p class="kicker dark">Our Approach</p><h2>Four Ideas That <em>Guide Our Days.</em></h2></div>
-    <div class="rows">
+    <div class="sec-head rv"><p class="kicker dark">Our Approach</p><h2><span data-s="approach_title_1">Four Ideas That</span> <em data-s="approach_title_2">Guide Our Days.</em></h2></div>
+    <div class="rows" id="rows">
       <article class="row rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v6h6v4h-6v10h-4V12H4V8h6z"/></svg></div><div><h3>Christian Values</h3><p>A learning environment inspired by kindness, respect, care, and positive Christian values.</p></div></article>
       <article class="row rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 6-8 11-8 11z"/></svg></div><div><h3>Nurturing Care</h3><p>Encouraging children to feel welcomed, valued, and supported.</p></div></article>
       <article class="row rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.900 6.200 6.800.8-5 4.700 1.300 6.700L12 17.100 6 20.400l1.300-6.700-5-4.700 6.800-.8z"/></svg></div><div><h3>Learning Through Discovery</h3><p>Encouraging curiosity, exploration, creativity, and a love of learning.</p></div></article>
@@ -225,8 +225,8 @@
 
 <section class="section team" id="team">
   <div class="container">
-    <div class="sec-head rv"><p class="kicker dark">Our Team</p><h2>Meet Our <em>Teachers.</em></h2><p>Caring, dedicated teachers who help every little one feel welcome, safe and ready to learn.</p></div>
-    <div class="team-grid">
+    <div class="sec-head rv"><p class="kicker dark">Our Team</p><h2><span data-s="team_title_1">Meet Our</span> <em data-s="team_title_2">Teachers.</em></h2><p data-s="team_intro">Caring, dedicated teachers who help every little one feel welcome, safe and ready to learn.</p></div>
+    <div class="team-grid" id="teamGrid">
       <figure class="rv">
         <button class="zoom" type="button" aria-label="View Baby Class teacher poster full size"><img src="images/teacher-baby-class.jpeg" alt="Baby Class teacher at Graceview Christian Kids Academy: nurturing little hearts with love, care and God's truth" loading="lazy"></button>
         <figcaption>Baby Class Teacher</figcaption>
@@ -239,29 +239,30 @@
   </div>
 </section>
 
-<section class="section event" id="news">
+<section class="section event" id="news" data-hide-key="event_visible">
   <span class="deco ring" aria-hidden="true"></span>
   <div class="container event-grid">
-    <button class="zoom poster rv" type="button" aria-label="View Ice Cream and Popcorn Day poster full size"><img src="images/event-ice-cream.jpeg" alt="Ice Cream and Popcorn Day poster: Friday, R35, with smiling Graceview children holding ice cream and popcorn" loading="lazy"></button>
+    <button class="zoom poster rv" type="button" aria-label="View Ice Cream and Popcorn Day poster full size"><img data-img="event_image" src="images/event-ice-cream.jpeg" alt="Ice Cream and Popcorn Day poster: Friday, R35, with smiling Graceview children holding ice cream and popcorn" loading="lazy"></button>
     <div class="rv">
-      <p class="kicker">What's Happening</p>
-      <h2>Ice Cream &amp; Popcorn <em>Day.</em></h2>
-      <p>Sweet treats and happy faces! Come enjoy ice cream and popcorn with us at Graceview Christian Kids Academy.</p>
+      <p class="kicker" data-s="event_kicker">What's Happening</p>
+      <h2><span data-s="event_title_1">Ice Cream &amp; Popcorn</span> <em data-s="event_title_2">Day.</em></h2>
+      <p data-s="event_text">Sweet treats and happy faces! Come enjoy ice cream and popcorn with us at Graceview Christian Kids Academy.</p>
       <!-- UPDATE: replace "Friday" with the exact date, or remove this section once the event is over -->
       <ul class="facts">
-        <li><span>When</span>Friday</li>
-        <li><span>Price</span>R35</li>
-        <li><span>Where</span>111 Gardiner Street, Brakpan</li>
-        <li><span>Contact</span><a href="https://wa.me/27746480568" target="_blank" rel="noopener">074 648 0568</a></li>
+        <li><span>When</span><bdi data-s="event_when">Friday</bdi></li>
+        <li><span>Price</span><bdi data-s="event_price">R35</bdi></li>
+        <li><span>Where</span><bdi data-s="event_where">111 Gardiner Street, Brakpan</bdi></li>
+        <li><span>Contact</span><a data-wa="phone_1" data-s-local="phone_1" href="https://wa.me/27746480568" target="_blank" rel="noopener">074 648 0568</a></li>
       </ul>
-      <a class="btn btn-yellow" href="https://wa.me/27746480568?text=Hello%20Graceview%2C%20I%20would%20like%20to%20know%20more%20about%20Ice%20Cream%20and%20Popcorn%20Day." target="_blank" rel="noopener">Ask on WhatsApp</a>
+      <a class="btn btn-yellow" id="evWa" data-wa="phone_1" href="https://wa.me/27746480568?text=Hello%20Graceview%2C%20I%20would%20like%20to%20know%20more%20about%20Ice%20Cream%20and%20Popcorn%20Day." target="_blank" rel="noopener">Ask on WhatsApp</a>
     </div>
   </div>
 </section>
 
 <section class="section gallery" id="gallery">
   <div class="container">
-    <div class="sec-head rv"><p class="kicker dark">Gallery</p><h2>Little Moments. <em>Beautiful Memories.</em></h2><p>Discover the world of Graceview Christian Pre-School through our photographs.</p></div>
+    <div class="sec-head rv"><p class="kicker dark">Gallery</p><h2><span data-s="gallery_title_1">Little Moments.</span> <em data-s="gallery_title_2">Beautiful Memories.</em></h2><p data-s="gallery_intro">Discover the world of Graceview Christian Pre-School through our photographs and videos.</p></div>
+    <div class="g-tabs rv" id="gTabs" role="tablist" aria-label="Gallery filter" hidden></div>
     <div class="mosaic" id="mosaic"></div>
   </div>
 </section>
@@ -269,8 +270,8 @@
 <section class="section why" id="why">
   <span class="deco ring" aria-hidden="true"></span>
   <div class="container why-grid">
-    <h2 class="rv">What We Stand For.</h2>
-    <ul class="why-list">
+    <h2 class="rv" data-s="stand_title">What We Stand For.</h2>
+    <ul class="why-list" id="whyList">
       <li class="rv"><span>A Caring and Welcoming Environment</span></li>
       <li class="rv"><span>A Focus on Nurturing Young Minds</span></li>
       <li class="rv"><span>Encouraging Curiosity and Discovery</span></li>
@@ -281,13 +282,13 @@
 
 <section class="section fees" id="fees">
   <div class="container">
-    <div class="sec-head rv"><p class="kicker dark">2027 Fees</p><h2>Simple, Clear <em>Fees.</em></h2><p>Grace View Christian Kids Academy (Graceview Christian Pre-School) fee structure and rates for 2027.</p></div>
+    <div class="sec-head rv"><p class="kicker dark" data-s="fees_kicker">2027 Fees</p><h2><span data-s="fees_title_1">Simple, Clear</span> <em data-s="fees_title_2">Fees.</em></h2><p data-s="fees_intro">Grace View Christian Kids Academy (Graceview Christian Pre-School) fee structure and rates for 2027.</p></div>
     <div class="fees-grid">
       <div class="rv table-wrap">
         <table class="fee-table">
           <caption class="sr">2027 fee structure and rates</caption>
           <thead><tr><th scope="col">Category / Programme</th><th scope="col">Fee</th><th scope="col">Billing Cycle</th></tr></thead>
-          <tbody>
+          <tbody id="feeBody">
             <tr><th scope="row">Registration Fee</th><td>R500</td><td>Once-off</td></tr>
             <tr><th scope="row">Babies</th><td>R900</td><td>Per month</td></tr>
             <tr><th scope="row">Grade RR</th><td>R800</td><td>Per month</td></tr>
@@ -300,15 +301,15 @@
       </div>
       <aside class="bank rv" aria-labelledby="bankTitle">
         <h3 id="bankTitle">Official Banking Details</h3>
-        <p class="bank-name">Grace View Christian Kids Academy</p>
+        <p class="bank-name" data-s="bank_holder">Grace View Christian Kids Academy</p>
         <dl>
-          <div><dt>Bank Name</dt><dd>Capitec Bank</dd></div>
-          <div><dt>Account No</dt><dd>1696471484</dd></div>
-          <div><dt>Account Type</dt><dd>Current</dd></div>
-          <div><dt>Branch Code</dt><dd>470010</dd></div>
+          <div><dt>Bank Name</dt><dd data-s="bank_name">Capitec Bank</dd></div>
+          <div><dt>Account No</dt><dd data-s="bank_account">1696471484</dd></div>
+          <div><dt>Account Type</dt><dd data-s="bank_type">Current</dd></div>
+          <div><dt>Branch Code</dt><dd data-s="bank_branch">470010</dd></div>
         </dl>
-        <p><b>Payment reference:</b> please use the child's name and surname.</p>
-        <p><b>Proof of payment:</b> WhatsApp it to 074 796 1211, 074 648 0568 or 067 134 2168.</p>
+        <p><b>Payment reference:</b> <bdi data-s="bank_reference">please use the child's name and surname.</bdi></p>
+        <p><b>Proof of payment:</b> <bdi data-s="bank_proof">WhatsApp it to 074 796 1211, 074 648 0568 or 067 134 2168.</bdi></p>
       </aside>
     </div>
   </div>
@@ -318,14 +319,14 @@
   <div class="container guide-grid">
     <div class="rv">
       <p class="kicker dark">Grade R Readiness Guide</p>
-      <h2>Small Steps. <em>Bright Futures.</em></h2>
-      <p>A simple checklist to help families see how ready their little one is for Grade R: a confident start to big adventures.</p>
-      <ul class="chips">
+      <h2><span data-s="guide_title_1">Small Steps.</span> <em data-s="guide_title_2">Bright Futures.</em></h2>
+      <p data-s="guide_text">A simple checklist to help families see how ready their little one is for Grade R: a confident start to big adventures.</p>
+      <ul class="chips" id="chips">
         <li>Language &amp; Communication</li><li>Early Mathematics</li><li>Fine Motor &amp; Pre-Writing</li><li>Gross Motor Skills</li><li>Social &amp; Emotional</li><li>Independence &amp; Self-Care</li><li>Attention &amp; Classroom Readiness</li>
       </ul>
       <button class="btn btn-navy zoom" type="button">View the Full Guide</button>
     </div>
-    <button class="zoom guide-img rv" type="button" aria-label="View the Grade R Readiness Guide full size"><img src="images/grade-r-guide.jpeg" alt="Grade R Readiness Guide checklist covering language, early mathematics, fine motor, gross motor, social and emotional skills, independence, and classroom readiness" loading="lazy"></button>
+    <button class="zoom guide-img rv" type="button" aria-label="View the Grade R Readiness Guide full size"><img data-img="guide_image" src="images/grade-r-guide.jpeg" alt="Grade R Readiness Guide checklist covering language, early mathematics, fine motor, gross motor, social and emotional skills, independence, and classroom readiness" loading="lazy"></button>
   </div>
 </section>
 
@@ -333,8 +334,8 @@
   <div class="container faq-grid">
     <div class="rv faq-intro">
       <p class="kicker dark">FAQs</p>
-      <h2>Questions Parents <em>Often Ask.</em></h2>
-      <p>We understand that choosing a preschool is an important decision. Here are some helpful answers.</p>
+      <h2><span data-s="faq_title_1">Questions Parents</span> <em data-s="faq_title_2">Often Ask.</em></h2>
+      <p data-s="faq_intro">We understand that choosing a preschool is an important decision. Here are some helpful answers.</p>
     </div>
     <div class="acc rv" id="acc">
       <div class="acc-item">
@@ -365,17 +366,18 @@
   <div class="container contact-grid">
     <div class="rv contact-info">
       <p class="kicker">Enquiries</p>
-      <h2>Let's Begin Your Child's <em>Journey.</em></h2>
-      <p>Have a question about Graceview Christian Pre-School? Reach out and let us help you find the information you need.</p>
-      <a class="wa-card" href="https://wa.me/27746480568" target="_blank" rel="noopener"><small>WhatsApp 1</small><b>+27 74 648 0568</b></a>
-      <a class="wa-card" href="https://wa.me/27695323472" target="_blank" rel="noopener"><small>WhatsApp 2</small><b>+27 69 532 3472</b></a>
+      <h2><span data-s="contact_title_1">Let's Begin Your Child's</span> <em data-s="contact_title_2">Journey.</em></h2>
+      <p data-s="contact_intro">Have a question about Graceview Christian Pre-School? Reach out and let us help you find the information you need.</p>
+      <a class="wa-card" data-wa="phone_1" href="https://wa.me/27746480568" target="_blank" rel="noopener"><small>WhatsApp 1</small><b data-s="phone_1">+27 74 648 0568</b></a>
+      <a class="wa-card" data-wa="phone_2" href="https://wa.me/27695323472" target="_blank" rel="noopener"><small>WhatsApp 2</small><b data-s="phone_2">+27 69 532 3472</b></a>
       <ul class="details">
-        <li><span>Address</span>111 Gardiner Street, Brakpan, Johannesburg</li>
-        <li><span>Email</span><a href="mailto:graceviewchristiankidsacademy@gmail.com">graceviewchristiankidsacademy@gmail.com</a></li>
-        <li><span>Phone &amp; WhatsApp</span><a href="https://wa.me/27747961211" target="_blank" rel="noopener">074 796 1211</a> &middot; <a href="https://wa.me/27746480568" target="_blank" rel="noopener">074 648 0568</a> &middot; <a href="https://wa.me/27671342168" target="_blank" rel="noopener">067 134 2168</a></li>
+        <li><span>Address</span><bdi data-s="address">111 Gardiner Street, Brakpan, Johannesburg</bdi></li>
+        <li><span>Email</span><a data-mail="email" data-s="email" href="mailto:graceviewchristiankidsacademy@gmail.com">graceviewchristiankidsacademy@gmail.com</a></li>
+        <li><span>Phone &amp; WhatsApp</span><a data-wa="phone_3" data-s-local="phone_3" href="https://wa.me/27747961211" target="_blank" rel="noopener">074 796 1211</a> &middot; <a data-wa="phone_1" data-s-local="phone_1" href="https://wa.me/27746480568" target="_blank" rel="noopener">074 648 0568</a> &middot; <a data-wa="phone_4" data-s-local="phone_4" href="https://wa.me/27671342168" target="_blank" rel="noopener">067 134 2168</a></li>
       </ul>
     </div>
     <form class="form rv" id="form" novalidate>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label for="parent">Parent / Guardian Name *</label>
       <input id="parent" name="parent" type="text" autocomplete="name" required>
       <label for="phone">Phone Number *</label>
@@ -386,10 +388,10 @@
       <textarea id="message" name="message" rows="4" required></textarea>
       <fieldset>
         <legend>Preferred Contact Method</legend>
-        <label class="radio"><input type="radio" name="num" value="27746480568" checked> WhatsApp 1 (+27 74 648 0568)</label>
-        <label class="radio"><input type="radio" name="num" value="27695323472"> WhatsApp 2 (+27 69 532 3472)</label>
-        <label class="radio"><input type="radio" name="num" value="27747961211"> 074 796 1211</label>
-        <label class="radio"><input type="radio" name="num" value="27671342168"> 067 134 2168</label>
+        <label class="radio"><input type="radio" name="num" data-val="phone_1" value="27746480568" checked> WhatsApp 1 (<bdi data-s="phone_1">+27 74 648 0568</bdi>)</label>
+        <label class="radio"><input type="radio" name="num" data-val="phone_2" value="27695323472"> WhatsApp 2 (<bdi data-s="phone_2">+27 69 532 3472</bdi>)</label>
+        <label class="radio"><input type="radio" name="num" data-val="phone_3" value="27747961211"> <bdi data-s-local="phone_3">074 796 1211</bdi></label>
+        <label class="radio"><input type="radio" name="num" data-val="phone_4" value="27671342168"> <bdi data-s-local="phone_4">067 134 2168</bdi></label>
       </fieldset>
       <p class="err" id="err" role="alert" aria-live="polite"></p>
       <button class="btn btn-yellow" type="submit">Send Enquiry</button>
@@ -401,10 +403,10 @@
 <section class="cta">
   <span class="deco ring" aria-hidden="true"></span><span class="deco star st1" aria-hidden="true">★</span>
   <div class="container rv">
-    <h2>Every Great Journey Starts with a <em>Little Step.</em></h2>
-    <p>Get in touch with Graceview Christian Pre-School and discover more about our approach to nurturing young minds.</p>
+    <h2><span data-s="cta_title_1">Every Great Journey Starts with a</span> <em data-s="cta_title_2">Little Step.</em></h2>
+    <p data-s="cta_text">Get in touch with Graceview Christian Pre-School and discover more about our approach to nurturing young minds.</p>
     <div class="btns center">
-      <a class="btn btn-yellow" href="https://wa.me/27746480568" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+      <a class="btn btn-yellow" data-wa="phone_1" href="https://wa.me/27746480568" target="_blank" rel="noopener">Enquire on WhatsApp</a>
       <button class="btn btn-ghost" type="button" id="toTopCta">Back to Top</button>
     </div>
   </div>
@@ -416,17 +418,17 @@
     <div>
       <img class="logo-img" src="images/logo.png" alt="Graceview Christian Pre-School logo" width="96" height="96">
       <h3>Graceview Christian Pre-School</h3>
-      <p class="sky">Educating, Nurturing Young Minds.</p>
-      <p class="official">Grace View Christian Kids Academy</p>
-      <p>We would love to welcome you and your little one.</p>
+      <p class="sky" data-s="hero_motto">Educating, Nurturing Young Minds.</p>
+      <p class="official" data-s="official_name">Grace View Christian Kids Academy</p>
+      <p data-s="footer_text">We would love to welcome you and your little one.</p>
     </div>
     <div><h4>Navigate</h4><a href="#home">Home</a><a href="#about">About Us</a><a href="#approach">Our Approach</a><a href="#gallery">Gallery</a><a href="#team">Our Team</a><a href="#fees">Fees</a><a href="#guide">Grade R Guide</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></div>
-    <div><h4>WhatsApp</h4><a href="https://wa.me/27746480568" target="_blank" rel="noopener">+27 74 648 0568</a><a href="https://wa.me/27695323472" target="_blank" rel="noopener">+27 69 532 3472</a><a href="https://wa.me/27747961211" target="_blank" rel="noopener">074 796 1211</a><a href="https://wa.me/27671342168" target="_blank" rel="noopener">067 134 2168</a><a href="mailto:graceviewchristiankidsacademy@gmail.com">graceviewchristiankidsacademy@gmail.com</a><p class="addr">111 Gardiner Street, Brakpan, Johannesburg</p></div>
+    <div><h4>WhatsApp</h4><a data-wa="phone_1" data-s="phone_1" href="https://wa.me/27746480568" target="_blank" rel="noopener">+27 74 648 0568</a><a data-wa="phone_2" data-s="phone_2" href="https://wa.me/27695323472" target="_blank" rel="noopener">+27 69 532 3472</a><a data-wa="phone_3" data-s-local="phone_3" href="https://wa.me/27747961211" target="_blank" rel="noopener">074 796 1211</a><a data-wa="phone_4" data-s-local="phone_4" href="https://wa.me/27671342168" target="_blank" rel="noopener">067 134 2168</a><a data-mail="email" data-s="email" href="mailto:graceviewchristiankidsacademy@gmail.com">graceviewchristiankidsacademy@gmail.com</a><p class="addr" data-s="address">111 Gardiner Street, Brakpan, Johannesburg</p></div>
   </div>
   <p class="copy">&copy; <span id="year">2026</span> Graceview Christian Pre-School. All rights reserved.</p>
 </footer>
 
-<a class="wa-float" id="waFloat" href="https://wa.me/27746480568" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+<a class="wa-float" id="waFloat" data-wa="phone_1" href="https://wa.me/27746480568" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
   <span class="tip">Have a question? Chat with us.</span>
   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.300 8.700 3.300 15.700c0 2.300.6 4.400 1.700 6.300L3 29l7.200-1.900a12.600 12.600 0 0 0 5.800 1.500c7 0 12.700-5.700 12.700-12.700S23 3 16 3zm0 23c-1.900 0-3.700-.5-5.300-1.500l-.4-.2-4.200 1.100 1.100-4.100-.3-.4a10.300 10.300 0 1 1 9.100 5.100zm5.700-7.700c-.3-.2-1.800-.9-2.100-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100a8.400 8.400 0 0 1-4.200-3.700c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6a1.200 1.200 0 0 0-.9.400 3.800 3.800 0 0 0-1.200 2.800c0 1.700 1.200 3.300 1.400 3.500s2.400 3.700 5.800 5.100c2.100.9 2.900.9 4 .8.600-.1 1.800-.7 2.100-1.500s.3-1.300.2-1.500-.3-.2-.6-.4z"/></svg>
 </a>
@@ -436,6 +438,7 @@
   <button class="lb-btn lb-close" id="lbClose" aria-label="Close">&times;</button>
   <button class="lb-btn prev" id="lbPrev" aria-label="Previous image">&lsaquo;</button>
   <img id="lbImg" src="" alt="">
+  <video id="lbVid" controls playsinline hidden></video>
   <button class="lb-btn next" id="lbNext" aria-label="Next image">&rsaquo;</button>
 </div>
 <script src="script.js"></script>

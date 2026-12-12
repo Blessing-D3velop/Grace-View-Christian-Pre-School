@@ -45,32 +45,104 @@
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
-  /* Gallery mosaic: big / tall / wide tiles mixed with standard ones */
-  var pattern = { 1: 'big', 4: 'tall', 6: 'wide', 9: 'tall', 11: 'big', 14: 'wide', 17: 'tall' };
-  var mosaic = $('#mosaic'), images = [];
-  for (var i = 1; i <= TOTAL; i++) {
-    var src = 'images/image' + i + '.jpeg';
-    images.push(src);
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'g rv ' + (pattern[i] || '');
-    b.dataset.index = i - 1;
-    b.style.setProperty('--d', ((i % 4) * 0.08) + 's');
-    b.setAttribute('aria-label', 'Open photo ' + i + ' of ' + TOTAL);
-    b.innerHTML = '<img src="' + src + '" alt="Photo ' + i + ' from Graceview Christian Pre-School in Brakpan" loading="lazy">';
-    mosaic.appendChild(b);
+  /* ---------- helpers ---------- */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function waDigits(display) {
+    var d = String(display || '').replace(/\D/g, '');
+    if (d.charAt(0) === '0') d = '27' + d.slice(1);
+    return d;
+  }
+  function localFmt(display) {
+    var d = String(display || '').replace(/\D/g, '');
+    if (d.indexOf('27') === 0 && d.length === 11) d = '0' + d.slice(2);
+    if (d.length === 10) return d.slice(0, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(6);
+    return display;
   }
 
-  /* Lightbox: gallery set (with prev/next) or a single poster */
-  var lb = $('#lb'), lbImg = $('#lbImg'), set = images, cur = 0, lastFocus = null, singleAlt = '';
+  /* Scroll reveals (new elements are handed to reveal() after they are rendered) */
+  var io = null;
+  if ('IntersectionObserver' in window) {
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  }
+  function reveal(el) { if (io) io.observe(el); else el.classList.add('in'); }
+  document.querySelectorAll('.rv').forEach(reveal);
+
+  /* ---------- gallery (photos + videos) ---------- */
+  var pattern = { 1: 'big', 4: 'tall', 6: 'wide', 9: 'tall', 11: 'big', 14: 'wide', 17: 'tall' };
+  var mosaic = $('#mosaic'), tabsEl = $('#gTabs');
+  var galleryAll = [], filter = 'all', shown = [];
+  for (var gi = 1; gi <= TOTAL; gi++) {
+    galleryAll.push({ type: 'image', url: 'images/image' + gi + '.jpeg', caption: 'Photo ' + gi + ' from Graceview Christian Pre-School in Brakpan' });
+  }
+
+  function renderTabs() {
+    var photos = galleryAll.filter(function (g) { return g.type === 'image'; }).length;
+    var videos = galleryAll.length - photos;
+    if (!videos || !photos) { tabsEl.hidden = true; tabsEl.innerHTML = ''; filter = 'all'; return; }
+    var defs = [['all', 'All', galleryAll.length], ['image', 'Photos', photos], ['video', 'Videos', videos]];
+    tabsEl.hidden = false;
+    tabsEl.innerHTML = defs.map(function (d) {
+      return '<button type="button" role="tab" class="g-tab' + (filter === d[0] ? ' on' : '') + '" data-f="' + d[0] + '" aria-selected="' + (filter === d[0]) + '">' + d[1] + ' <small>' + d[2] + '</small></button>';
+    }).join('');
+  }
+
+  function renderGallery() {
+    renderTabs();
+    shown = galleryAll.filter(function (g) { return filter === 'all' || g.type === filter; });
+    mosaic.innerHTML = '';
+    shown.forEach(function (it, idx) {
+      var n = idx + 1, isVid = it.type === 'video';
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'g rv ' + (pattern[n] || '') + (isVid ? ' is-video' : '');
+      b.dataset.index = idx;
+      b.style.setProperty('--d', ((n % 4) * 0.08) + 's');
+      b.setAttribute('aria-label', (isVid ? 'Play video ' : 'Open photo ') + n + ' of ' + shown.length);
+      b.innerHTML = isVid
+        ? '<video src="' + esc(it.url) + '#t=0.5" preload="metadata" muted playsinline tabindex="-1" aria-hidden="true"></video><span class="play" aria-hidden="true"></span>'
+        : '<img src="' + esc(it.url) + '" alt="' + esc(it.caption || 'Photo from Graceview Christian Pre-School in Brakpan') + '" loading="lazy">';
+      mosaic.appendChild(b);
+      reveal(b);
+    });
+  }
+  tabsEl.addEventListener('click', function (e) {
+    var t = e.target.closest('.g-tab');
+    if (!t) return;
+    filter = t.dataset.f;
+    renderGallery();
+  });
+  renderGallery();
+
+  /* ---------- lightbox: photos and videos (with prev/next) or a single poster ---------- */
+  var lb = $('#lb'), lbImg = $('#lbImg'), lbVid = $('#lbVid'), set = [], cur = 0, lastFocus = null;
+  function stopVideo() {
+    try { lbVid.pause(); } catch (e) {}
+    lbVid.removeAttribute('src');
+    try { lbVid.load(); } catch (e) {}
+  }
   function show(n) {
     cur = (n + set.length) % set.length;
-    lbImg.src = set[cur];
-    lbImg.alt = set === images ? 'Photo ' + (cur + 1) + ' of ' + TOTAL + ' from Graceview Christian Pre-School in Brakpan' : singleAlt;
+    var it = set[cur];
+    if (it.type === 'video') {
+      lbImg.hidden = true; lbImg.removeAttribute('src');
+      lbVid.hidden = false; lbVid.src = it.url;
+      var p = lbVid.play(); if (p && p.catch) p.catch(function () {});
+    } else {
+      stopVideo(); lbVid.hidden = true;
+      lbImg.hidden = false; lbImg.src = it.url; lbImg.alt = it.alt || it.caption || '';
+    }
   }
-  function openLb(list, n, alt) {
+  function openLb(list, n) {
     lastFocus = document.activeElement;
-    set = list; singleAlt = alt || '';
+    set = list;
     $('#lbPrev').style.display = $('#lbNext').style.display = set.length > 1 ? '' : 'none';
     show(n);
     lb.hidden = false;
@@ -80,20 +152,21 @@
   }
   function closeLb() {
     lb.classList.remove('open');
+    stopVideo();
     setTimeout(function () { lb.hidden = true; }, 250);
     document.body.style.overflow = '';
     if (lastFocus) lastFocus.focus();
   }
   mosaic.addEventListener('click', function (e) {
     var t = e.target.closest('.g');
-    if (t) openLb(images, +t.dataset.index);
+    if (t) openLb(shown, +t.dataset.index);
   });
   /* Posters: any .zoom button opens the image inside it (or the nearest guide image) */
-  document.querySelectorAll('.zoom').forEach(function (z) {
-    z.addEventListener('click', function () {
-      var img = z.querySelector('img') || document.querySelector('.guide-img img');
-      openLb([img.getAttribute('src')], 0, img.alt);
-    });
+  document.addEventListener('click', function (e) {
+    var z = e.target.closest('.zoom');
+    if (!z) return;
+    var img = z.querySelector('img') || document.querySelector('.guide-img img');
+    if (img) openLb([{ type: 'image', url: img.getAttribute('src'), alt: img.alt }], 0);
   });
   $('#lbClose').addEventListener('click', closeLb);
   $('#lbPrev').addEventListener('click', function () { show(cur - 1); });
@@ -106,62 +179,162 @@
     else if (set.length > 1 && e.key === 'ArrowRight') show(cur + 1);
   });
 
-  /* FAQ accordion: one open at a time */
-  var qs = document.querySelectorAll('.acc-q');
-  qs.forEach(function (q) {
-    q.addEventListener('click', function () {
-      var open = q.getAttribute('aria-expanded') === 'true';
-      qs.forEach(function (o) {
-        o.setAttribute('aria-expanded', 'false');
-        document.getElementById(o.getAttribute('aria-controls')).classList.remove('open');
-      });
-      if (!open) {
-        q.setAttribute('aria-expanded', 'true');
-        document.getElementById(q.getAttribute('aria-controls')).classList.add('open');
-      }
+  /* FAQ accordion: one open at a time (delegated, so admin-edited questions work too) */
+  $('#acc').addEventListener('click', function (e) {
+    var q = e.target.closest('.acc-q');
+    if (!q) return;
+    var open = q.getAttribute('aria-expanded') === 'true';
+    document.querySelectorAll('.acc-q').forEach(function (o) {
+      o.setAttribute('aria-expanded', 'false');
+      document.getElementById(o.getAttribute('aria-controls')).classList.remove('open');
     });
+    if (!open) {
+      q.setAttribute('aria-expanded', 'true');
+      document.getElementById(q.getAttribute('aria-controls')).classList.add('open');
+    }
   });
 
-  /* Scroll reveals */
-  var els = document.querySelectorAll('.rv');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.row').forEach(function (r, k) { r.style.setProperty('--d', (k * 0.1) + 's'); });
-    document.querySelectorAll('.why-list li').forEach(function (r, k) { r.style.setProperty('--d', (k * 0.12) + 's'); });
-    els.forEach(function (el) { io.observe(el); });
-  } else {
-    els.forEach(function (el) { el.classList.add('in'); });
+  /* ---------- content from the admin dashboard (Supabase via /api/content) ---------- */
+  var ICONS = [
+    '<path d="M10 2h4v6h6v4h-6v10h-4V12H4V8h6z"/>',
+    '<path d="M12 21s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 6-8 11-8 11z"/>',
+    '<path d="M12 2l2.900 6.200 6.800.8-5 4.700 1.300 6.700L12 17.100 6 20.400l1.300-6.700-5-4.700 6.800-.8z"/>',
+    '<circle cx="8" cy="7" r="3.500"/><circle cx="16.500" cy="8" r="3"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6zM14 20c.2-2.500 1.500-4.200 3-4.800 3 0 5 1.800 5 4.800z"/>'
+  ];
+
+  function fill(box, html, count) {
+    box.innerHTML = html;
+    box.querySelectorAll('.rv').forEach(reveal);
   }
 
-  /* Enquiry form -> WhatsApp */
+  function applyContent(c) {
+    var s = c.settings || {};
+    var has = function (k) { return Object.prototype.hasOwnProperty.call(s, k); };
+
+    document.querySelectorAll('[data-s]').forEach(function (el) {
+      var k = el.getAttribute('data-s'); if (has(k)) el.textContent = s[k];
+    });
+    document.querySelectorAll('[data-s-local]').forEach(function (el) {
+      var k = el.getAttribute('data-s-local'); if (has(k)) el.textContent = localFmt(s[k]);
+    });
+    document.querySelectorAll('[data-img]').forEach(function (el) {
+      var k = el.getAttribute('data-img'); if (has(k) && s[k]) el.setAttribute('src', s[k]);
+    });
+    document.querySelectorAll('[data-wa]').forEach(function (el) {
+      var k = el.getAttribute('data-wa'); if (!has(k) || !s[k]) return;
+      var q = (el.getAttribute('href') || '').split('?')[1];
+      el.setAttribute('href', 'https://wa.me/' + waDigits(s[k]) + (q ? '?' + q : ''));
+    });
+    document.querySelectorAll('[data-val]').forEach(function (el) {
+      var k = el.getAttribute('data-val'); if (has(k) && s[k]) el.value = waDigits(s[k]);
+    });
+    document.querySelectorAll('[data-mail]').forEach(function (el) {
+      var k = el.getAttribute('data-mail'); if (has(k) && s[k]) el.setAttribute('href', 'mailto:' + s[k]);
+    });
+    if (has('hero_image') && s.hero_image) {
+      var pre = document.querySelector('link[rel="preload"][as="image"]'); if (pre) pre.href = s.hero_image;
+    }
+    /* event section */
+    $('#news').hidden = has('event_visible') && String(s.event_visible) === 'false';
+    if (has('event_title_1')) {
+      var ev = $('#evWa'), num = waDigits(s.phone_1 || '27746480568');
+      var title = ((s.event_title_1 || '') + ' ' + (s.event_title_2 || '')).trim();
+      ev.setAttribute('href', 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hello Graceview, I would like to know more about ' + title));
+    }
+
+    if (Array.isArray(c.approach)) {
+      fill($('#rows'), c.approach.map(function (a, i) {
+        return '<article class="row rv" style="--d:' + (i * 0.1) + 's"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[i % ICONS.length] + '</svg></div><div><h3>' + esc(a.title) + '</h3><p>' + esc(a.body) + '</p></div></article>';
+      }).join(''));
+    }
+    if (Array.isArray(c.team)) {
+      $('#team').hidden = !c.team.length;
+      fill($('#teamGrid'), c.team.map(function (t) {
+        return '<figure class="rv"><button class="zoom" type="button" aria-label="View ' + esc(t.caption) + ' poster full size"><img src="' + esc(t.image_url) + '" alt="' + esc(t.alt || t.caption) + '" loading="lazy"></button><figcaption>' + esc(t.caption) + '</figcaption></figure>';
+      }).join(''));
+    }
+    if (Array.isArray(c.stand)) {
+      fill($('#whyList'), c.stand.map(function (t, i) {
+        return '<li class="rv" style="--d:' + (i * 0.12) + 's"><span>' + esc(t.text) + '</span></li>';
+      }).join(''));
+    }
+    if (Array.isArray(c.fees)) {
+      $('#feeBody').innerHTML = c.fees.map(function (f) {
+        return '<tr><th scope="row">' + esc(f.label) + '</th><td>' + esc(f.amount) + '</td><td>' + esc(f.cycle) + '</td></tr>';
+      }).join('');
+    }
+    if (has('guide_chips')) {
+      $('#chips').innerHTML = String(s.guide_chips).split(/\r?\n/).filter(function (x) { return x.trim(); }).map(function (x) {
+        return '<li>' + esc(x.trim()) + '</li>';
+      }).join('');
+    }
+    if (Array.isArray(c.faqs)) {
+      $('#acc').innerHTML = c.faqs.map(function (f, i) {
+        var n = i + 1;
+        return '<div class="acc-item"><h3><button class="acc-q" id="q' + n + '" aria-expanded="false" aria-controls="a' + n + '">' + esc(f.question) + '<i aria-hidden="true"></i></button></h3><div class="acc-a" id="a' + n + '" role="region" aria-labelledby="q' + n + '"><div><p>' + esc(f.answer) + '</p></div></div></div>';
+      }).join('');
+    }
+    if (Array.isArray(c.gallery)) {
+      galleryAll = c.gallery.map(function (g) {
+        return { type: g.media_type === 'video' ? 'video' : 'image', url: g.url, caption: g.caption || '' };
+      });
+      $('#gallery').hidden = !galleryAll.length;
+      filter = 'all';
+      renderGallery();
+    }
+  }
+
+  var CACHE_KEY = 'gv_content_v1', lastRaw = '';
+  try {
+    var cached = localStorage.getItem(CACHE_KEY);
+    if (cached) { applyContent(JSON.parse(cached)); lastRaw = cached; }
+  } catch (e) {}
+  if (location.protocol.indexOf('http') === 0) {
+    fetch('/api/content').then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (raw) {
+      if (raw === lastRaw) return;
+      applyContent(JSON.parse(raw));
+      lastRaw = raw;
+      try { localStorage.setItem(CACHE_KEY, raw); } catch (e) {}
+    }).catch(function () { /* offline or not set up yet: the built-in content stays */ });
+  }
+
+  /* Enquiry form -> saved for the dashboard + completed in WhatsApp */
   var form = $('#form'), err = $('#err');
   form.addEventListener('input', function (e) { e.target.classList.remove('bad'); });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var f = form, req = [f.parent, f.phone, f.message], firstBad = null;
+    var f = form, E = f.elements, req = [E.parent, E.phone, E.message], firstBad = null;
     req.forEach(function (el) {
       var empty = !el.value.trim();
       el.classList.toggle('bad', empty);
       if (empty && !firstBad) firstBad = el;
     });
     if (firstBad) { err.textContent = 'Please complete the highlighted fields.'; firstBad.focus(); return; }
-    if (f.phone.value.replace(/\D/g, '').length < 9) {
-      f.phone.classList.add('bad');
+    if (E.phone.value.replace(/\D/g, '').length < 9) {
+      E.phone.classList.add('bad');
       err.textContent = 'Please enter a valid phone number.';
-      f.phone.focus();
+      E.phone.focus();
       return;
     }
     err.textContent = '';
     var lines = ['Hello Graceview Christian Pre-School,', '',
-      'Parent/Guardian: ' + f.parent.value.trim(),
-      'Phone: ' + f.phone.value.trim()];
-    if (f.child.value.trim()) lines.push("Child's name: " + f.child.value.trim());
-    lines.push('', 'Message: ' + f.message.value.trim());
-    var num = f.querySelector('input[name="num"]:checked').value;
+      'Parent/Guardian: ' + E.parent.value.trim(),
+      'Phone: ' + E.phone.value.trim()];
+    if (E.child.value.trim()) lines.push("Child's name: " + E.child.value.trim());
+    lines.push('', 'Message: ' + E.message.value.trim());
+    var checked = f.querySelector('input[name="num"]:checked');
+    var num = checked.value;
+    if (location.protocol.indexOf('http') === 0) {
+      try {
+        fetch('/api/enquiry', {
+          method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            parent: E.parent.value, phone: E.phone.value, child: E.child.value, message: E.message.value,
+            contact_pref: checked.parentNode.textContent.replace(/\s+/g, ' ').trim(), website: E.website.value
+          })
+        }).catch(function () {});
+      } catch (x) {}
+    }
     window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
   });
 })();
