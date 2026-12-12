@@ -86,6 +86,14 @@ create table if not exists public.enquiries (
 create index if not exists gallery_items_order_idx on public.gallery_items (sort_order);
 create index if not exists enquiries_created_idx   on public.enquiries (created_at desc);
 
+-- ---------- permissions ----------
+-- Only the server (service_role) may use these tables. Browser roles get nothing.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on
+  public.site_settings, public.gallery_items, public.fees, public.faqs,
+  public.team_members, public.approach_items, public.stand_items, public.enquiries
+to service_role;
+
 -- ---------- security ----------
 -- Row Level Security is ON and there are no public policies, so nobody can
 -- read or write these tables directly from a browser. All access goes through
